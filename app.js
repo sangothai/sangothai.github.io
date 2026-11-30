@@ -27,6 +27,11 @@
     </a>`).join('');
   document.querySelectorAll('[data-contact]').forEach(el => (el.textContent = SITE.contact));
 
+  /* ---- สั่นเบา ๆ ตอนกดเมนู (รองรับเฉพาะ Android/Chrome, iOS Safari จะไม่มีผล) ---- */
+  function vibrate(ms = 8) {
+    if (navigator.vibrate) navigator.vibrate(ms);
+  }
+
   /* ---- เอฟเฟกต์กดปุ่ม: คลื่นน้ำจากจุดที่แตะ แล้วค่อยเปิดหน้า ---- */
   document.querySelectorAll('#menu .item').forEach(btn => {
     btn.addEventListener('pointerdown', e => {
@@ -40,6 +45,7 @@
     });
     btn.addEventListener('click', e => {
       e.preventDefault();
+      vibrate();
       const to = btn.getAttribute('href');
       setTimeout(() => { location.hash = to; }, 220); // รอให้เห็นคลื่นก่อนเปลี่ยนหน้า
     });
@@ -88,6 +94,7 @@
   });
   $('#vBack').addEventListener('click', e => {
     e.preventDefault();
+    vibrate();
     fromHome ? history.back() : (location.hash = '');
   });
   // จำว่าเข้ามาจากหน้าแรกหรือไม่ เพื่อให้ปุ่มกลับทำงานเหมือนปุ่ม Back ของมือถือ
