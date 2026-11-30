@@ -1,0 +1,186 @@
+/* =========================================================
+   Canteen System — style.css
+   โทนสีจากบัตรพนักงาน STEM: เขียวเข้ม / เขียวอ่อน / น้ำเงิน
+   ภาพหลัก: บัตรพนักงานห้อยสายคล้องคอ แตะเครื่องอ่าน → ชำระสำเร็จ
+   ========================================================= */
+:root {
+  --bg: #eef1f5;
+  --ink: #12201a;
+  --muted: #5f6b66;
+  --green: #00813f;
+  --lime: #8cc443;
+  --blue: #1f4397;
+  --blue-2: #2a56c6;
+  --line: #e3e8e4;
+  --white: #fff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html { overflow-x: clip; }
+body { font: 16px/1.55 'Anuphan', system-ui, sans-serif; color: var(--ink); background: var(--bg); min-height: 100vh; overflow-x: clip; }
+#home, #viewer { max-width: 520px; margin: 0 auto; }
+#home { padding: max(14px, env(safe-area-inset-top)) 16px 0; }
+
+/* ---------- หัว ---------- */
+.top { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 4px; }
+.logo { height: 34px; width: auto; }
+.sep { width: 1px; height: 22px; background: #c9d1cc; }
+.top-t { color: var(--muted); font-size: 15px; font-weight: 500; }
+
+/* ---------- ส่วนหัวหน้าแรก ---------- */
+.hero { padding: 22px 4px 0; }
+.hero-text h1 { font-size: clamp(30px, 8.6vw, 40px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+.hero-text h1 span { color: var(--green); }
+.hero-text p { margin-top: 8px; color: var(--muted); max-width: 30ch; font-size: 15.5px; }
+
+/* ---------- ฉาก: บัตร + เครื่องอ่าน ----------
+   ฉากกว้างคงที่ 320px เพื่อให้บัตรแตะตรงจุดอ่านบัตรพอดีทุกขนาดจอ */
+.stage { position: relative; width: 320px; max-width: 100%; height: 300px; margin: 8px auto 6px; clip-path: inset(0 -60px -60px -60px); }
+
+.badge {
+  position: absolute; left: 10px; top: 70px; width: 112px; z-index: 2;
+  transform-origin: 50% 0;
+  animation: tap 5s cubic-bezier(.45, 0, .2, 1) infinite;
+}
+.strap {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); width: 16px; height: 200px; margin-left: -8px;
+  background: repeating-linear-gradient(0deg, var(--blue) 0 22px, #2852b0 22px 24px);
+  border-radius: 3px;
+  -webkit-mask: linear-gradient(to top, #000 70%, transparent); mask: linear-gradient(to top, #000 70%, transparent);
+}
+.clip {
+  position: absolute; left: 50%; top: -14px; width: 30px; height: 22px; margin-left: -15px; z-index: 2;
+  border-radius: 6px 6px 4px 4px; background: linear-gradient(180deg, #e8ecef, #aeb6bd);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+}
+.clip::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 5px; height: 4px; border-radius: 2px; background: #7d868f; }
+.card {
+  position: relative; display: block; width: 100%; height: auto; border-radius: 11px;
+  box-shadow: 0 22px 30px -14px rgba(18, 32, 26, .45), 0 0 0 1px rgba(18, 32, 26, .08);
+}
+/* แกว่งเบาๆ → ยกไปแตะจุดอ่านบัตร (ค้างไว้ให้เห็นว่าแตะ) → กลับที่เดิม */
+@keyframes tap {
+  0%       { transform: rotate(-3deg); }
+  12%      { transform: rotate(3deg); }
+  22%      { transform: rotate(-1deg); }
+  40%      { transform: translate(172px, -62px) rotate(12deg); }
+  44%      { transform: translate(178px, -56px) rotate(12deg); }   /* แตะ */
+  64%      { transform: translate(178px, -56px) rotate(12deg); }
+  82%      { transform: rotate(2deg); }
+  100%     { transform: rotate(-3deg); }
+}
+
+.reader {
+  position: absolute; right: 0; top: 96px; width: 112px; border-radius: 22px; padding: 12px;
+  background: linear-gradient(165deg, #2e3740, #141a20);
+  box-shadow: 0 24px 30px -16px rgba(18, 32, 26, .6), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.pad {
+  position: relative; margin: 0 auto; width: 70px; height: 70px; border-radius: 50%;
+  display: grid; place-items: center; background: #0b1015; border: 2px solid #3a444e;
+  animation: padlit 5s infinite;
+}
+.pad svg { width: 30px; height: 30px; fill: none; stroke: #9aa5ae; stroke-width: 2; stroke-linecap: round; }
+@keyframes padlit { 0%, 43% { border-color: #3a444e; } 45%, 64% { border-color: var(--lime); } 68%, 100% { border-color: #3a444e; } }
+.wave { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--lime); opacity: 0; }
+.w1 { animation: ping 5s ease-out infinite 2.2s; }
+.w2 { animation: ping 5s ease-out infinite 2.45s; }
+@keyframes ping { 0% { opacity: .9; transform: scale(1); } 20%, 100% { opacity: 0; transform: scale(2.1); } }
+.screen {
+  position: relative; height: 82px; margin-top: 14px; border-radius: 12px; background: #0b1015; overflow: hidden;
+  color: #fff; font-weight: 600; font-size: 15px; text-align: center;
+}
+.screen > span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
+.screen small { font-size: 11px; font-weight: 400; opacity: .6; }
+.s-ok { background: var(--green); opacity: 0; animation: ok 5s infinite; }
+.s-ok svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.s-idle { animation: idle 5s infinite; }
+@keyframes ok   { 0%, 46% { opacity: 0; } 49%, 70% { opacity: 1; } 74%, 100% { opacity: 0; } }
+@keyframes idle { 0%, 46% { opacity: 1; } 49%, 70% { opacity: 0; } 74%, 100% { opacity: 1; } }
+
+/* ป้ายสำเร็จ โผล่ตรงที่บัตรเพิ่งออกไป */
+.toast {
+  position: absolute; left: 6px; top: 150px; z-index: 1; display: flex; align-items: center; gap: 6px;
+  padding: 8px 13px 8px 10px; border-radius: 999px; background: var(--green); color: #fff;
+  font-size: 14px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 8px 18px -8px rgba(0, 129, 63, .7);
+  opacity: 0; animation: toast 5s infinite;
+}
+.toast svg { width: 18px; height: 18px; fill: none; stroke: var(--lime); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes toast {
+  0%, 47% { opacity: 0; transform: translateY(10px) scale(.9); }
+  52%, 70% { opacity: 1; transform: none; }
+  76%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+.nw { white-space: nowrap; }
+
+/* ---------- สถานะ ---------- */
+.status {
+  position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px;
+  background: #fff7e0; border: 1px solid #f2d98e; border-radius: 14px; font-size: 15px; line-height: 1.45;
+}
+.status .dot { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: #f0a400; box-shadow: 0 0 0 4px rgba(240, 164, 0, .18); }
+.status small { font-size: 14px; color: #6b5310; }
+body[data-phase="live"] .status { background: #e8f6ec; border-color: #acdcb9; }
+body[data-phase="live"] .status .dot { background: var(--green); box-shadow: 0 0 0 4px rgba(0, 129, 63, .15); }
+body[data-phase="live"] .s-days { display: none; }
+
+/* ---------- เมนู ---------- */
+.label { font-size: 14px; font-weight: 600; color: var(--muted); margin: 26px 6px 10px; }
+.menu { background: var(--white); border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(18, 32, 26, .06); }
+.item {
+  display: grid; grid-template-columns: 44px 1fr 22px; align-items: center; gap: 14px;
+  padding: 15px 16px; color: var(--ink); text-decoration: none; position: relative;
+  transition: background .15s;
+}
+.item + .item::before { content: ""; position: absolute; top: 0; left: 74px; right: 0; height: 1px; background: var(--line); }
+.no {
+  width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+  font-weight: 600; font-size: 15px; color: var(--blue); background: #e9eefb; font-variant-numeric: tabular-nums;
+}
+.item:nth-child(even) .no { color: var(--green); background: #e5f4ea; }
+.t b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.t small { display: block; font-size: 14px; color: var(--muted); }
+.go svg { width: 20px; height: 20px; fill: none; stroke: #a3aea8; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.item:active { background: #f1f4f2; }
+.item:active .go svg { transform: translateX(3px); stroke: var(--green); }
+.item:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
+@media (hover: hover) { .item:hover { background: #f7f9f8; } }
+
+/* ---------- ติดต่อ ---------- */
+.foot {
+  display: flex; align-items: center; gap: 12px; margin: 16px 0 0; padding: 14px 16px;
+  background: var(--green); color: #fff; border-radius: 18px; font-size: 14.5px; line-height: 1.45;
+}
+.foot b { font-weight: 600; }
+.foot svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--lime); stroke-width: 2; }
+#home::after { content: ""; display: block; height: calc(24px + env(safe-area-inset-bottom)); }
+
+/* ---------- หน้ารูป ---------- */
+#viewer { min-height: 100vh; background: #fff; }
+.v-bar {
+  position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: auto 1fr 44px; align-items: center; gap: 6px;
+  padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+  background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.v-bar h1 { font-size: 16px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-back, .v-open { height: 44px; display: flex; align-items: center; justify-content: center; color: var(--green); text-decoration: none; border-radius: 10px; font-size: 16px; }
+.v-back { padding-right: 8px; }
+.v-back svg, .v-open svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.v-back:active, .v-open:active { background: #e9f4ee; }
+.v-body { position: relative; padding: 0 0 40px; }
+.v-body img { display: block; width: 100%; height: auto; opacity: 0; transition: opacity .4s; }
+#viewer.loaded img { opacity: 1; }
+.v-skeleton {
+  position: absolute; inset: 0 0 auto; aspect-ratio: 2 / 3;
+  background: linear-gradient(100deg, #eef1f5 30%, #f8f9fb 50%, #eef1f5 70%) 0 0 / 300% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+#viewer.loaded .v-skeleton, #viewer.failed .v-skeleton { display: none; }
+@keyframes shimmer { to { background-position: -150% 0; } }
+.v-msg { display: none; margin: 16px; padding: 16px; background: #fff7e0; border-radius: 12px; line-height: 1.6; }
+#viewer.failed .v-msg { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

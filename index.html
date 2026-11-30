@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f5f2">
+  <title>Canteen System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= หน้าแรก ================= -->
+  <main id="home">
+    <header class="top">
+      <img class="logo" src="images/stem-logo.png" alt="STEM">
+      <span class="sep"></span>
+      <span class="top-t">Canteen System</span>
+    </header>
+
+    <!-- ===== ภาพหลัก: บัตรพนักงานแตะเครื่องอ่าน ===== -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>จ่ายค่าอาหาร<br>ด้วย<span>บัตรพนักงาน</span></h1>
+        <p>แตะบัตรที่เครื่องอ่าน จ่ายได้ทั้งอาหาร ขนม และเครื่องดื่ม</p>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <!-- เครื่องอ่านบัตร -->
+        <div class="reader">
+          <div class="pad"><span class="wave w1"></span><span class="wave w2"></span><svg viewBox="0 0 24 24"><path d="M8 7a7 7 0 0 1 0 10M11.5 4.5a11 11 0 0 1 0 15M4.5 9.5a3.5 3.5 0 0 1 0 5"/></svg></div>
+          <div class="screen">
+            <span class="s-idle">แตะบัตร<small>Tap card</small></span>
+            <span class="s-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>สำเร็จ</span>
+          </div>
+        </div>
+
+        <!-- ป้ายแจ้งชำระสำเร็จ -->
+        <div class="toast"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ชำระเงินสำเร็จ</div>
+
+        <!-- บัตรพนักงานห้อยสายคล้องคอ -->
+        <div class="badge">
+          <div class="strap"></div>
+          <div class="clip"></div>
+          <img class="card" src="images/card.png" alt="">
+        </div>
+      </div>
+
+      <div class="status">
+        <span class="dot"></span>
+        <span><b data-phase-label>—</b><small class="s-days"> · อีก <span data-days>0</span> วัน <span class="nw">ใช้งานเต็มรูปแบบ</span></small></span>
+      </div>
+    </section>
+
+    <h2 class="label">คู่มือการใช้งาน</h2>
+    <nav id="menu" class="menu" aria-label="เมนู"></nav>
+
+    <footer class="foot">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span><b>สอบถามแผนกธุรการ (GA)</b><br><span data-contact></span></span>
+    </footer>
+  </main>
+
+  <!-- ================= หน้ารูปภาพ ================= -->
+  <section id="viewer" hidden>
+    <div class="v-bar">
+      <a href="#" id="vBack" class="v-back" aria-label="กลับหน้าแรก">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>กลับ</span>
+      </a>
+      <h1 id="vTitle"></h1>
+      <a id="vOpen" class="v-open" target="_blank" rel="noopener" aria-label="เปิดรูปเต็ม">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </a>
+    </div>
+    <div class="v-body">
+      <div class="v-skeleton" aria-hidden="true"></div>
+      <img id="vImg" alt="">
+      <p id="vMsg" class="v-msg"></p>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
