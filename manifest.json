@@ -1,0 +1,12 @@
+{
+  "name": "STEM Canteen System",
+  "short_name": "Canteen",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef1f5",
+  "theme_color": "#eef1f5",
+  "icons": [
+    { "src": "images/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
