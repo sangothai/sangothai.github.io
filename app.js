@@ -27,6 +27,24 @@
     </a>`).join('');
   document.querySelectorAll('[data-contact]').forEach(el => (el.textContent = SITE.contact));
 
+  /* ---- เอฟเฟกต์กดปุ่ม: คลื่นน้ำจากจุดที่แตะ แล้วค่อยเปิดหน้า ---- */
+  document.querySelectorAll('#menu .item').forEach(btn => {
+    btn.addEventListener('pointerdown', e => {
+      const r = btn.getBoundingClientRect();
+      const size = Math.max(r.width, r.height) / 2;
+      const dot = document.createElement('span');
+      dot.className = 'ripple';
+      dot.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+      btn.appendChild(dot);
+      dot.addEventListener('animationend', () => dot.remove());
+    });
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      const to = btn.getAttribute('href');
+      setTimeout(() => { location.hash = to; }, 220); // รอให้เห็นคลื่นก่อนเปลี่ยนหน้า
+    });
+  });
+
   /* ---- สถานะตามวันที่ ---- */
   {
     const day = 864e5, now = new Date();

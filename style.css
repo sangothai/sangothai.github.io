@@ -184,3 +184,13 @@ body[data-phase="live"] .s-days { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- เอฟเฟกต์กดปุ่มเมนู: ปุ่มยุบ + คลื่นน้ำ ---------- */
+.item { overflow: hidden; transition: transform .12s ease, background .15s; }
+.item:active { transform: scale(.97); }
+.ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: rgba(0, 129, 63, .22);
+  transform: scale(0); animation: ripple .55s ease-out forwards;
+}
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
