@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light only">
+<title>ปฏิทินบริษัท STEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: exactly the phone's Calendar app, nothing extra
+   IDEA: iPhone Calendar year and month screens, carrying STEM's shift weeks and holiday symbols
+   PICTURE: scrolling year grid and tall month rows with holiday pills
+   COLOUR and TYPE: system black/white, STEM green for today, calendar yellow for shift weeks, holiday red; SF + IBM Plex Sans Thai
+   LAYOUT: glass capsules top and bottom, centered year, 3-column months, legend at the end of each year */
+:root{color-scheme:light;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--sec:light-dark(rgba(60,60,67,.6),rgba(235,235,245,.6));
+--sep:light-dark(rgba(60,60,67,.2),rgba(84,84,88,.65));--now:light-dark(#00994f,#30c46d);--yel:#fff6c4;--bar:#f2cf00;
+--hol:light-dark(#e3201b,#ff6961);--mk:light-dark(#1c1c1e,#d1d1d6);--leg:light-dark(#2b5a38,#7fcf95);
+--glass:light-dark(rgba(255,255,255,.7),rgba(38,38,40,.72));--gedge:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.12));--ease:cubic-bezier(.32,.72,0,1)}
+:root[data-theme]{color-scheme:light}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","IBM Plex Sans Thai",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--now);outline-offset:2px}
+.app{max-width:560px;margin:0 auto}
+
+.gl{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border:.5px solid var(--gedge);
+ box-shadow:0 8px 28px -10px rgba(0,0,0,.35),inset 0 .5px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.16));border-radius:999px;transition:transform .3s var(--ease)}
+.gl:active{transform:scale(.94)}
+.top{position:fixed;z-index:20;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 16px 6px;pointer-events:none}
+.top .in{max-width:528px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.top .in>*{pointer-events:auto}
+.logo{height:48px;padding:0 16px;display:flex;align-items:center;background:#fff}
+.logo img{height:22px;width:auto}
+.back{color:var(--now);height:48px;padding:0 20px 0 12px;display:flex;align-items:center;gap:4px;font-size:21px;font-weight:500}
+.back svg{width:24px;height:24px}
+.dl{color:var(--now);margin-left:auto;width:60px;height:48px;display:grid;place-items:center}
+.dl svg{width:25px;height:25px}
+.bot{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:0 24px calc(env(safe-area-inset-bottom) + 14px);pointer-events:none}
+.bot .in{max-width:512px;margin:0 auto}
+.today{pointer-events:auto;height:50px;padding:0 22px;font-size:18px;font-weight:600}
+
+/* year screen */
+#ys{padding:calc(env(safe-area-inset-top) + 66px) 0 calc(env(safe-area-inset-bottom) + 24px)}
+.yr{padding-bottom:26px}
+.yr h1{margin:0 0 18px;text-align:center;font-size:38px;font-weight:700;color:var(--now);letter-spacing:.3px;line-height:1.1;scroll-margin-top:calc(env(safe-area-inset-top) + 70px)}
+.yr h1.now{color:var(--now)}
+.yr h1 small{display:block;font-size:13px;font-weight:500;color:var(--sec);letter-spacing:0}
+.yg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap,22px) 16px;padding:0 20px;align-items:stretch}
+.mm{display:flex;flex-direction:column;text-align:left;border-radius:12px;overflow:hidden;border:1px solid #e3e8e5;background:#fff;padding:0 0 6px;transition:transform .3s var(--ease)}
+.mm:active{transform:scale(.95)}
+.mm h5{margin:0 0 4px;padding:5px 0;text-align:center;font-size:15px;font-weight:700;color:#fff;background:#00804a}
+.mm.cur{border:2px solid #00994f}.mm.cur h5{background:#00994f}
+.mm .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px}
+.mm .g{padding:0 3px}.mm .g.w{margin-bottom:3px}.mm .g.w span{text-align:center;font-size:calc(var(--ch,18px) * .48);font-weight:600;color:var(--sec)}.mm .g.w span:first-child{color:var(--hol)}
+.c{position:relative;display:grid;place-items:center;line-height:1}
+.c svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
+.c span{position:relative;z-index:1}
+.c.y{background:var(--yel)}
+.c.y0{box-shadow:inset 4px 0 0 var(--bar)}
+.mm .c.y0{box-shadow:inset 3px 0 0 var(--bar)}
+.c.h{color:var(--hol);font-weight:800}
+.mk{fill:none;stroke:var(--mk);stroke-width:2.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mm .c{height:var(--ch,18px);font-size:var(--cf,10.5px);font-weight:800;letter-spacing:-.3px}
+.mm .c svg{width:var(--cs,17px);height:var(--cs,17px)}
+.mm .mk{stroke-width:2.6}
+.mm .c.t span{background:var(--now);color:#fff;width:calc(var(--cs,17px) - 1px);height:calc(var(--cs,17px) - 1px);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px light-dark(rgba(0,153,79,.25),rgba(48,196,109,.35))}
+.warn{margin:-6px 20px 18px;text-align:center;color:var(--sec);font-size:14px}
+
+/* legend (like the printed calendar) */
+.lg{margin:22px 20px 0;display:grid;gap:10px;opacity:.9}
+.lg .ls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.lg .li{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--sec)}
+.lg .li svg{width:16px;height:16px;flex:none}
+.lg .li svg .mk{stroke:var(--leg);stroke-width:2}
+.lg .tb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg .tb div{border:1px solid var(--sec);padding:5px 6px;text-align:center;font-size:12px;font-weight:500;line-height:1.5;border-radius:6px}
+.lg .tb .y{background:var(--yel);box-shadow:inset 4px 0 0 var(--bar)}
+
+/* month screen */
+#ms{padding:calc(env(safe-area-inset-top) + 64px) 0 calc(env(safe-area-inset-bottom) + 90px)}
+.mh{position:sticky;top:0;z-index:10;background:var(--bg);padding:calc(env(safe-area-inset-top) + 66px) 0 0;margin-top:calc(-1 * (env(safe-area-inset-top) + 64px))}
+.mh h2{margin:0 14px 10px;padding:8px 16px;border-radius:14px;background:#00804a;color:#fff;font-size:30px;font-weight:700;letter-spacing:.2px;line-height:1.15;transition:opacity .2s}
+.mh h2.now{background:#00994f}
+.mh h2{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.mh h2 small{font-size:18px;font-weight:600;opacity:.85}
+.wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:16px;font-weight:700;color:light-dark(#3a3a3c,#d1d1d6);padding:2px 0 8px;border-bottom:1px solid var(--sep)}
+.wd span:first-child{color:var(--hol)}
+.mb{height:calc(100svh - var(--hh,150px));display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
+html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,150px)}
+.mb .ml{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:12px 0 0;flex:none}
+.mb .ml b{font-size:21px;font-weight:700;padding:0 0 8px 8px;white-space:nowrap;color:var(--now);border-bottom:1px solid var(--sep)}
+
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.mb .mg{flex:1;grid-auto-rows:1fr}
+.mg .c{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;gap:6px;border-top:1px solid var(--sep)}
+.mg .c .pill{position:absolute;top:calc(50% + var(--s) / 2 + 5px)}
+.mg .c{position:relative}
+.mg .c.e{border-top-color:transparent}
+.mg{--s:clamp(46px,13.2vw,62px)}
+.mg .c .n{position:relative;width:var(--s);height:var(--s);display:grid;place-items:center;font-size:calc(var(--s) * .44);font-weight:700;letter-spacing:-.5px}
+.mg .c.h .n{font-weight:800}
+.mg .c .n svg{width:var(--s);height:var(--s)}
+.mg .mk{stroke-width:2.8}
+.mg .c.t .n span{width:calc(var(--s) - 4px);height:calc(var(--s) - 4px);border-radius:50%;background:var(--now);color:#fff;display:grid;place-items:center;font-weight:700;
+ box-shadow:0 0 0 3px light-dark(rgba(0,153,79,.2),rgba(48,196,109,.3)),0 6px 16px -4px rgba(0,153,79,.6);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px light-dark(rgba(0,153,79,.1),rgba(48,196,109,.14)),0 6px 16px -4px rgba(0,153,79,.6)}}
+.pill{max-width:calc(100% - 2px);padding:2px 4px;border-radius:6px;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.p-sat,.p-trad,.p-spec,.p-party,.p-family{background:#fde8e7;color:#b3201b}
+
+/* viewer + sheet */
+.as{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:flex-end;padding:0 10px calc(env(safe-area-inset-bottom) + 10px);background:rgba(0,0,0,0);pointer-events:none;transition:background .35s}
+.as.on{background:rgba(0,0,0,.4);pointer-events:auto}
+.as .bx{max-width:520px;width:100%;margin:0 auto;transform:translateY(110%);transition:transform .45s var(--ease)}
+.as.on .bx{transform:none}
+.as .gp{border-radius:16px;overflow:hidden;background:light-dark(rgba(250,250,252,.94),rgba(44,44,46,.94));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);margin-bottom:8px}
+.as .gp p{margin:0;padding:13px 16px;text-align:center;font-size:13px;color:var(--sec)}
+.as .gp button{display:block;width:100%;min-height:57px;font-size:19px;color:var(--now);border-top:.5px solid var(--sep)}
+.as .cx{font-weight:600}
+.vw{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:scale(.97);transition:.4s var(--ease)}
+.vw.on{opacity:1;pointer-events:auto;transform:none}
+.vw .vh{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px}
+.vw .vh button,.vw .vh a{height:46px;padding:0 20px;display:grid;place-items:center;font-weight:600;font-size:17px;text-decoration:none;color:var(--ink)}
+.vw .vh a{margin-left:auto;color:var(--now)}
+.vw .im{flex:1;overflow:auto;padding:4px 12px 30px;text-align:center}
+.vw img{max-width:100%;border-radius:10px;background:#fff}
+.vw p{color:var(--sec);font-size:13px;margin:0 0 10px}
+::view-transition-group(zoom){animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+html:has(body.yrs),body.yrs{background:#f3f7f4}
+body.yrs #ys{background:linear-gradient(180deg,#d6eedf 0,#e8f4ec 120px,#f3f7f4 300px)}
+body.yrs .top{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+</style>
+</head>
+<body class="yrs">
+<div class="app">
+  <div class="top"><div class="in">
+    <span class="logo gl" id="logo"><img src="logo.png" alt="STEM" width="55" height="22"></span>
+    <button class="back gl" id="back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="backy"></span></button>
+    <button class="dl gl" id="dlb" aria-label="ดาวน์โหลดไฟล์ต้นฉบับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M5 15v3.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V15"/></svg></button>
+  </div></div>
+
+  <main id="ys"></main>
+  <main id="ms" hidden></main>
+
+  <div class="bot"><div class="in"><button class="today gl" id="todayb" hidden>วันนี้</button></div></div>
+</div>
+
+<div class="as" id="as" aria-hidden="true"><div class="bx" id="asb"></div></div>
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="ไฟล์ต้นฉบับ">
+  <div class="vh"><button class="gl" id="vwc">เสร็จ</button><a class="gl" id="vwa" download>ดาวน์โหลด</a></div>
+  <div class="im"><p>ถ้ากดดาวน์โหลดไม่ได้ ให้กดค้างที่รูปแล้วเลือก “บันทึกรูปภาพ”</p><img id="vwi" alt="ปฏิทินต้นฉบับ"></div>
+</div>
+
+<script>
+{
+// ===== ข้อมูลปฏิทิน (HR เพิ่มปีใหม่ได้ที่นี่) =====
+// sat=วันหยุดวันเสาร์ □  trad=วันหยุดประเพณี ◇  spec=วันหยุดพิเศษ ⬡  party=งานเลี้ยงบริษัท ☆  family=วันครอบครัว △
+// yellow = แถวสัปดาห์ที่เป็นแถบเหลืองของแต่ละเดือน (แถวแรก = 0) · img = ไฟล์ต้นฉบับ · mk = สีเส้นสัญลักษณ์ตามไฟล์ของปีนั้น
+const DATA={
+2026:{img:'cal2026.jpg',mk:null,
+ sat:{1:[3,10,24],2:[7,21],3:[7,21],4:[4,11,18],5:[2,16,23,30],6:[13,27],7:[4,11,25],8:[8,22,29],9:[5,19,26],10:[3,10,17,24,31],11:[7,14,21,28],12:[5,26]},
+ trad:{1:[1],3:[3],4:[13,14,15],5:[1,4,31],6:[3],7:[28,29],8:[12],10:[23],12:[31]},
+ spec:{1:[2],3:[2],4:[16,17],6:[1,2],7:[27],10:[12,13],12:[7,28,29,30]},
+ party:{12:[12]},family:{},
+ yellow:{1:[0,1,4],2:[0,3],3:[0,3,4],4:[0,3,4],5:[0,3,4],6:[2,3],7:[2,3],8:[2,3],9:[1,2],10:[1,2],11:[0,1,4],12:[0,1,4]}},
+2027:{img:'cal2027.jpg',mk:'light-dark(#0f6b3f,#7fcf95)',
+ sat:{1:[2,9,23,30],2:[6,13,20],3:[6,20,27],4:[10,17],5:[1,15,29],6:[5,12,26],7:[10,17,24],8:[7,21],9:[4,11,18],10:[2,16,23,30],11:[6,13,27],12:[25]},
+ trad:{1:[1],2:[22],4:[13,14,15],5:[3,20],6:[3],7:[19,28],8:[12],12:[6,31]},
+ spec:{4:[12,16],5:[4],6:[4],10:[13,25,26,27,28,29],12:[27,28,29,30]},
+ party:{12:[11]},family:{4:[3]},
+ yellow:{1:[0,1,4,5],2:[0,3,4],3:[0,3,4],4:[0,3,4],5:[0,3,4],6:[2,3],7:[2,3],8:[1,2],9:[1,2],10:[1,2,5],11:[0,1,4],12:[0,1,4]}}
+};
+const YEARS=Object.keys(DATA).map(Number).sort((a,b)=>a-b);
+const MN=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const WS=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const LBL={sun:'วันหยุดวันอาทิตย์',sat:'วันหยุดวันเสาร์',trad:'วันหยุดประเพณี',spec:'วันหยุดพิเศษ',party:'กิจกรรมงานเลี้ยงบริษัท',family:'กิจกรรมวันครอบครัว'};
+const PILL={sat:'หยุดเสาร์',trad:'ประเพณี',spec:'พิเศษ',party:'งานเลี้ยง',family:'ครอบครัว'};
+const P={sun:'<circle cx="21" cy="21" r="18.5"/>',sat:'<rect x="3.5" y="3.5" width="35" height="35"/>',trad:'<polygon points="21,1.5 40.5,21 21,40.5 1.5,21"/>',
+ spec:'<polygon points="11,3.5 31,3.5 40.5,21 31,38.5 11,38.5 1.5,21"/>',
+ party:'<rect x="3.5" y="3.5" width="35" height="35"/><polygon points="21,6 24.6,16.4 35.6,16.6 26.8,23.2 30,33.8 21,27.5 12,33.8 15.2,23.2 6.4,16.6 17.4,16.4"/>',
+ family:'<rect x="3.5" y="3.5" width="35" height="35"/><polygon points="21,7 35,35 7,35"/>'};
+const $=id=>document.getElementById(id);
+let now=new Date();const cy=()=>now.getFullYear();
+const YMIN=()=>Math.min(YEARS[0],cy()),YMAX=()=>Math.max(YEARS.at(-1),cy()+1);
+const has=y=>!!DATA[y];
+const svg=(k,y,legend)=>`<svg viewBox="0 0 42 42" aria-hidden="true"><g class="mk"${!legend&&has(y)&&DATA[y].mk?` style="stroke:${DATA[y].mk}"`:''}>${P[k]}</g></svg>`;
+const first=(y,m)=>new Date(y,m-1,1).getDay(),dim=(y,m)=>new Date(y,m,0).getDate();
+function type(y,m,d){const D=DATA[y];if(D)for(const k of ['party','family','trad','spec','sat'])if((D[k][m]||[]).includes(d))return k;return new Date(y,m-1,d).getDay()===0?'sun':null}
+const yrow=(y,m,r)=>has(y)&&(DATA[y].yellow[m]||[]).includes(r);
+const isT=(y,m,d)=>y===cy()&&m===now.getMonth()+1&&d===now.getDate();
+const isCurM=(y,m)=>y===cy()&&m===now.getMonth()+1;
+
+function cells(y,m,big){
+ const f=first(y,m),n=dim(y,m),rows=Math.ceil((f+n)/7);let h='';
+ for(let i=0;i<rows*7;i++){const d=i-f+1,yl=yrow(y,m,Math.floor(i/7));
+  const y0=yl&&i%7===0?' y0':'';
+  if(d<1||d>n){h+=`<div class="c e${yl?' y':''}${y0}"></div>`;continue}
+  const k=type(y,m,d),cl=`c${yl?' y':''}${y0}${k?' h':''}${isT(y,m,d)?' t':''}`;
+  h+=big?`<div class="${cl}"><div class="n">${k?svg(k,y):''}<span>${d}</span></div>${k&&k!=='sun'?`<div class="pill p-${k}">${PILL[k]}</div>`:''}</div>`
+        :`<div class="${cl}">${k?svg(k,y):''}<span>${d}</span></div>`}
+ return h}
+
+function legend(y){
+ const cnt={sun:0,sat:0,trad:0,spec:0},ex=new Set();
+ for(let m=1;m<=12;m++)for(let d=1;d<=dim(y,m);d++){const k=type(y,m,d),dw=new Date(y,m-1,d).getDay();
+  if(dw===0)cnt.sun++;else if(k==='sat'||k==='party'||k==='family'){cnt.sat++;if(k!=='sat')ex.add(k)}else if(k)cnt[k]++}
+ const it=['sun','sat','trad','spec'].map(k=>`<div class="li">${svg(k,y,1)}${LBL[k]} (${cnt[k]} วัน)</div>`).join('')+['party','family'].filter(k=>ex.has(k)).map(k=>`<div class="li">${svg(k,y,1)}${LBL[k]}</div>`).join('');
+ return `<div class="lg"><div class="ls">${it}</div>${has(y)?'<div class="tb"><div class="y">ทีม A: กลางวัน<br>ทีม B: กลางคืน</div><div>ทีม A: กลางคืน<br>ทีม B: กลางวัน</div></div>':''}</div>`}
+
+function renderYears(){
+ let h='';
+ for(let y=YMIN();y<=YMAX();y++){
+  h+=`<section class="yr" id="yr${y}"><h1 class="${y===cy()?'now':''}">${y+543}<small>ค.ศ. ${y}</small></h1>${has(y)?'':'<div class="warn">ฝ่ายบุคคลยังไม่ได้ประกาศวันหยุดของปีนี้</div>'}<div class="yg">`;
+  for(let m=1;m<=12;m++)h+=`<button class="mm${isCurM(y,m)?' cur':''}" id="mm${y}-${m}" data-y="${y}" data-m="${m}" aria-label="${MN[m-1]} ${y+543}"><h5>${MN[m-1]}</h5><div class="g w">${WS.map(w=>`<span>${w}</span>`).join('')}</div><div class="g">${cells(y,m)}</div></button>`;
+  h+=`</div>${legend(y)}</section>`}
+ $('ys').innerHTML=h}
+
+let mObs=null;
+function renderMonths(){
+ let h=`<div class="mh"><h2 id="mt"></h2><div class="wd">${WS.map(w=>`<span>${w}</span>`).join('')}</div></div>`;
+ for(let y=YMIN();y<=YMAX();y++)for(let m=1;m<=12;m++){const f=first(y,m);
+  h+=`<section class="mb${isCurM(y,m)?' cur':''}" id="mb${y}-${m}" data-y="${y}" data-m="${m}"><div class="mg">${cells(y,m,true)}</div></section>`;
+}
+ $('ms').innerHTML=h;
+ mObs&&mObs.disconnect();
+}
+let tq=0;function syncTitle(){if(scr!=='month')return;const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||150,line=hh+(innerHeight-hh)*0.4;let best=null;for(const b of document.querySelectorAll('.mb')){const r=b.getBoundingClientRect();if(r.top<=line&&r.bottom>line){best=b;break}}if(best)setMonthTitle(+best.dataset.y,+best.dataset.m)}
+addEventListener('scroll',()=>{if(tq)return;tq=requestAnimationFrame(()=>{tq=0;syncTitle()})},{passive:true});
+function measure(){const h=document.querySelector('.mh').getBoundingClientRect().height;document.documentElement.style.setProperty('--hh',h+'px');return h}
+function goMonth(b,behavior){const h=measure();scrollTo({top:b.getBoundingClientRect().top+scrollY-h,behavior})}
+
+function setMonthTitle(y,m){const t=$('mt');if(!t)return;t.innerHTML=`<span>${MN[m-1]}</span><small>${y+543}</small>`;t.className=isCurM(y,m)?'now':'';$('backy').textContent=y+543}
+
+let scr='year',yScroll=0,cur={y:cy(),m:now.getMonth()+1};
+const vt=fn=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(fn):(fn(),null);
+function openMonth(y,m,src){
+ yScroll=scrollY;if(src)src.style.viewTransitionName='zoom';
+ const t=vt(()=>{if(src)src.style.viewTransitionName='';scr='month';document.body.classList.remove('yrs');$('todayb').hidden=false;$('ys').hidden=true;$('ms').hidden=false;$('logo').hidden=true;$('back').hidden=false;
+  document.documentElement.classList.add('snap');measure();const b=$(`mb${y}-${m}`);goMonth(b,'auto');requestAnimationFrame(()=>requestAnimationFrame(()=>{goMonth(b,'auto');setMonthTitle(y,m)}));setMonthTitle(y,m);b.querySelector('.mg').style.viewTransitionName='zoom';cur={y,m}});
+ const clr=()=>{for(const e of document.querySelectorAll('.mg'))e.style.viewTransitionName=''};t&&t.finished?t.finished.finally(clr):clr()}
+function toYear(){
+ let y=cur.y,m=cur.m;const vis=[...document.querySelectorAll('.mb')].find(s=>s.getBoundingClientRect().bottom>200);if(vis){y=+vis.dataset.y;m=+vis.dataset.m}
+ const g=$(`mb${y}-${m}`).querySelector('.mg');g.style.viewTransitionName='zoom';
+ document.documentElement.classList.remove('snap');const t=vt(()=>{g.style.viewTransitionName='';scr='year';document.body.classList.add('yrs');$('todayb').hidden=true;$('ms').hidden=true;$('ys').hidden=false;$('back').hidden=true;$('logo').hidden=false;
+  const mm=$(`mm${y}-${m}`);mm.scrollIntoView({block:'center'});mm.style.viewTransitionName='zoom'});
+ const clr=()=>{const mm=$(`mm${y}-${m}`);if(mm)mm.style.viewTransitionName=''};t&&t.finished?t.finished.finally(clr):clr()}
+
+$('ys').addEventListener('click',e=>{const b=e.target.closest('.mm');if(b)openMonth(+b.dataset.y,+b.dataset.m,b)});
+$('back').onclick=toYear;
+$('todayb').onclick=()=>{const y=cy(),m=now.getMonth()+1;
+ if(scr==='year')$('yr'+y).querySelector('h1').scrollIntoView({behavior:'smooth',block:'start'});
+ else goMonth($(`mb${y}-${m}`),'smooth')};
+
+// ดาวน์โหลดไฟล์ต้นฉบับ
+function closeAS(){$('as').classList.remove('on');$('as').setAttribute('aria-hidden','true')}
+$('as').addEventListener('click',e=>{if(e.target===$('as'))closeAS()});
+$('dlb').onclick=()=>{
+ const ys=YEARS.filter(y=>DATA[y].img);
+ $('asb').innerHTML=`<div class="gp"><p>ดาวน์โหลดไฟล์ปฏิทินต้นฉบับ</p>${ys.map(y=>`<button data-y="${y}">ปฏิทินปี ${y+543} (${y})</button>`).join('')}</div><div class="gp"><button class="cx">ยกเลิก</button></div>`;
+ $('asb').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeAS();const y=+b.dataset.y;if(y)setTimeout(()=>viewer(y),220)});
+ $('as').classList.add('on');$('as').setAttribute('aria-hidden','false')};
+function viewer(y){const src=DATA[y].img;$('vwi').src=src;$('vwa').href=src;$('vwa').download=`STEM-Calendar-${y+543}.jpg`;$('vw').classList.add('on')}
+$('vwc').onclick=()=>$('vw').classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeAS();$('vw').classList.remove('on')}});
+
+// เปิดมาที่ปีปัจจุบัน และเปลี่ยนวัน/ปีตามวันที่จริงของเครื่อง
+
+// ปรับขนาดหน้าทั้งปีให้พอดีจอของมือถือแต่ละเครื่องอัตโนมัติ
+function fitYears(){
+ const VH=fitYears.vh||(fitYears.vh=Math.min(innerHeight,screen.height||innerHeight));
+ for(const sec of document.querySelectorAll('.yr')){
+  const y=+sec.id.slice(2),yg=sec.querySelector('.yg'),h1=sec.querySelector('h1');
+  let rows=0;for(let g=0;g<4;g++){let mx=0;for(let k=1;k<=3;k++){const m=g*3+k;mx=Math.max(mx,Math.ceil((first(y,m)+dim(y,m))/7))}rows+=mx}
+  sec.style.setProperty('--ch','18px');sec.style.setProperty('--gap','22px');
+  const top=parseFloat(getComputedStyle(document.querySelector('#ys')).paddingTop)||70;
+  const room=VH-top-h1.offsetHeight-18-24-(sec.querySelector('.warn')?.offsetHeight||0);
+  const used=yg.offsetHeight,fixed=used-rows*18;
+  const colw=yg.querySelector('.mm').offsetWidth/7;
+  let ch=(room-fixed)/rows;ch=Math.max(13,Math.min(ch,colw*1.25,30));
+  sec.style.setProperty('--ch',ch.toFixed(2)+'px');sec.style.setProperty('--cf',Math.min(ch*.58,colw*.56).toFixed(2)+'px');sec.style.setProperty('--cs',Math.min(ch*.95,colw*1.02).toFixed(2)+'px');
+  const gap=Math.max(10,Math.min(34,22+(room-yg.offsetHeight)/3));sec.style.setProperty('--gap',gap.toFixed(1)+'px')}
+}
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;fitYears()}});
+function build(){renderYears();renderMonths();fitYears()}
+build();
+requestAnimationFrame(()=>{const h=$('yr'+cy());if(h)h.querySelector('h1').scrollIntoView({block:'start'})});
+function tick(){const n=new Date();if(n.toDateString()===now.toDateString())return;now=n;build();if(scr==='year')$('yr'+cy()).querySelector('h1').scrollIntoView({block:'start'})}
+setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+}
+</script>
+</body>
+</html>
