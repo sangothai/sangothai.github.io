@@ -15,7 +15,7 @@
    COLOUR and TYPE: system black/white, STEM green for today, calendar yellow for shift weeks, holiday red; SF + IBM Plex Sans Thai
    LAYOUT: glass capsules top and bottom, centered year, 3-column months, legend at the end of each year */
 :root{color-scheme:light;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--sec:light-dark(rgba(60,60,67,.6),rgba(235,235,245,.6));
---sep:light-dark(rgba(60,60,67,.2),rgba(84,84,88,.65));--now:light-dark(#00994f,#30c46d);--yel:light-dark(#f6e927,rgba(246,226,30,.3));
+--sep:light-dark(rgba(60,60,67,.2),rgba(84,84,88,.65));--now:light-dark(#00994f,#30c46d);--yel:#fff6c4;--bar:#f2cf00;
 --hol:light-dark(#e3201b,#ff6961);--mk:light-dark(#1c1c1e,#d1d1d6);--leg:light-dark(#2b5a38,#7fcf95);
 --glass:light-dark(rgba(255,255,255,.7),rgba(38,38,40,.72));--gedge:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.12));--ease:cubic-bezier(.32,.72,0,1)}
 :root[data-theme]{color-scheme:light}
@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--now);outline-offset
 .logo img{height:22px;width:auto}
 .back{color:var(--now);height:48px;padding:0 20px 0 12px;display:flex;align-items:center;gap:4px;font-size:21px;font-weight:500}
 .back svg{width:24px;height:24px}
-.dl{margin-left:auto;width:60px;height:48px;display:grid;place-items:center}
+.dl{color:var(--now);margin-left:auto;width:60px;height:48px;display:grid;place-items:center}
 .dl svg{width:25px;height:25px}
 .bot{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:0 24px calc(env(safe-area-inset-bottom) + 14px);pointer-events:none}
 .bot .in{max-width:512px;margin:0 auto}
@@ -49,17 +49,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--now);outline-offset
 .yr h1{margin:0 0 18px;text-align:center;font-size:38px;font-weight:700;color:var(--now);letter-spacing:.3px;line-height:1.1;scroll-margin-top:calc(env(safe-area-inset-top) + 70px)}
 .yr h1.now{color:var(--now)}
 .yr h1 small{display:block;font-size:13px;font-weight:500;color:var(--sec);letter-spacing:0}
-.yg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap,22px) 16px;padding:0 20px;align-items:start}
-.mm{display:flex;flex-direction:column;text-align:left;border-radius:8px;transition:transform .3s var(--ease)}
+.yg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap,22px) 16px;padding:0 20px;align-items:stretch}
+.mm{display:flex;flex-direction:column;text-align:left;border-radius:12px;overflow:hidden;border:1px solid #e3e8e5;background:#fff;padding:0 0 6px;transition:transform .3s var(--ease)}
 .mm:active{transform:scale(.95)}
-.mm h5{margin:0 0 7px;font-size:16px;font-weight:700;color:var(--now)}
-.mm.cur h5{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.mm h5{margin:0 0 4px;padding:5px 0;text-align:center;font-size:15px;font-weight:700;color:#fff;background:#00804a}
+.mm.cur{border:2px solid #00994f}.mm.cur h5{background:#00994f}
 .mm .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px}
-.mm .g.w{margin-bottom:3px}.mm .g.w span{text-align:center;font-size:calc(var(--ch,18px) * .48);font-weight:600;color:var(--sec)}.mm .g.w span:first-child{color:var(--hol)}
+.mm .g{padding:0 3px}.mm .g.w{margin-bottom:3px}.mm .g.w span{text-align:center;font-size:calc(var(--ch,18px) * .48);font-weight:600;color:var(--sec)}.mm .g.w span:first-child{color:var(--hol)}
 .c{position:relative;display:grid;place-items:center;line-height:1}
 .c svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
 .c span{position:relative;z-index:1}
 .c.y{background:var(--yel)}
+.c.y0{box-shadow:inset 4px 0 0 var(--bar)}
+.mm .c.y0{box-shadow:inset 3px 0 0 var(--bar)}
 .c.h{color:var(--hol);font-weight:800}
 .mk{fill:none;stroke:var(--mk);stroke-width:2.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .mm .c{height:var(--ch,18px);font-size:var(--cf,10.5px);font-weight:800;letter-spacing:-.3px}
@@ -76,13 +78,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--now);outline-offset
 .lg .li svg .mk{stroke:var(--leg);stroke-width:2}
 .lg .tb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lg .tb div{border:1px solid var(--sec);padding:5px 6px;text-align:center;font-size:12px;font-weight:500;line-height:1.5;border-radius:6px}
-.lg .tb .y{background:var(--yel)}
+.lg .tb .y{background:var(--yel);box-shadow:inset 4px 0 0 var(--bar)}
 
 /* month screen */
 #ms{padding:calc(env(safe-area-inset-top) + 64px) 0 calc(env(safe-area-inset-bottom) + 90px)}
 .mh{position:sticky;top:0;z-index:10;background:var(--bg);padding:calc(env(safe-area-inset-top) + 66px) 0 0;margin-top:calc(-1 * (env(safe-area-inset-top) + 64px))}
-.mh h2{margin:0;padding:0 22px 12px;color:var(--now);font-size:34px;font-weight:700;letter-spacing:.2px;line-height:1.15;transition:opacity .2s}
-.mh h2.now{color:var(--now)}
+.mh h2{margin:0 14px 10px;padding:8px 16px;border-radius:14px;background:#00804a;color:#fff;font-size:30px;font-weight:700;letter-spacing:.2px;line-height:1.15;transition:opacity .2s}
+.mh h2.now{background:#00994f}
+.mh h2{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.mh h2 small{font-size:18px;font-weight:600;opacity:.85}
 .wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:16px;font-weight:700;color:light-dark(#3a3a3c,#d1d1d6);padding:2px 0 8px;border-bottom:1px solid var(--sep)}
 .wd span:first-child{color:var(--hol)}
 .mb{height:calc(100svh - var(--hh,150px));display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
@@ -105,11 +108,7 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,150px)}
  box-shadow:0 0 0 3px light-dark(rgba(0,153,79,.2),rgba(48,196,109,.3)),0 6px 16px -4px rgba(0,153,79,.6);animation:glow 2.4s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 0 7px light-dark(rgba(0,153,79,.1),rgba(48,196,109,.14)),0 6px 16px -4px rgba(0,153,79,.6)}}
 .pill{max-width:calc(100% - 2px);padding:2px 4px;border-radius:6px;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
-.p-sat{background:light-dark(#ffe9cc,rgba(255,159,10,.22));color:light-dark(#a35a00,#ffb340)}
-.p-trad{background:light-dark(#f2e2fb,rgba(191,90,242,.22));color:light-dark(#7a2ea8,#da8fff)}
-.p-spec{background:light-dark(#dcebff,rgba(10,132,255,.24));color:light-dark(#0057c2,#64b0ff)}
-.p-party{background:light-dark(#ffe0e6,rgba(255,55,95,.22));color:light-dark(#c0183c,#ff7a96)}
-.p-family{background:light-dark(#dcf5e3,rgba(48,209,88,.22));color:light-dark(#1d7a3a,#5fdc80)}
+.p-sat,.p-trad,.p-spec,.p-party,.p-family{background:#fde8e7;color:#b3201b}
 
 /* viewer + sheet */
 .as{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:flex-end;padding:0 10px calc(env(safe-area-inset-bottom) + 10px);background:rgba(0,0,0,0);pointer-events:none;transition:background .35s}
@@ -131,9 +130,13 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,150px)}
 ::view-transition-group(zoom){animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+html:has(body.yrs),body.yrs{background:#f3f7f4}
+body.yrs #ys{background:linear-gradient(180deg,#d6eedf 0,#e8f4ec 120px,#f3f7f4 300px)}
+body.yrs .top{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 </style>
 </head>
-<body>
+<body class="yrs">
 <div class="app">
   <div class="top"><div class="in">
     <span class="logo gl" id="logo"><img src="logo.png" alt="STEM" width="55" height="22"></span>
@@ -195,8 +198,9 @@ const isCurM=(y,m)=>y===cy()&&m===now.getMonth()+1;
 function cells(y,m,big){
  const f=first(y,m),n=dim(y,m),rows=Math.ceil((f+n)/7);let h='';
  for(let i=0;i<rows*7;i++){const d=i-f+1,yl=yrow(y,m,Math.floor(i/7));
-  if(d<1||d>n){h+=`<div class="c e${yl?' y':''}"></div>`;continue}
-  const k=type(y,m,d),cl=`c${yl?' y':''}${k?' h':''}${isT(y,m,d)?' t':''}`;
+  const y0=yl&&i%7===0?' y0':'';
+  if(d<1||d>n){h+=`<div class="c e${yl?' y':''}${y0}"></div>`;continue}
+  const k=type(y,m,d),cl=`c${yl?' y':''}${y0}${k?' h':''}${isT(y,m,d)?' t':''}`;
   h+=big?`<div class="${cl}"><div class="n">${k?svg(k,y):''}<span>${d}</span></div>${k&&k!=='sun'?`<div class="pill p-${k}">${PILL[k]}</div>`:''}</div>`
         :`<div class="${cl}">${k?svg(k,y):''}<span>${d}</span></div>`}
  return h}
@@ -230,19 +234,19 @@ addEventListener('scroll',()=>{if(tq)return;tq=requestAnimationFrame(()=>{tq=0;s
 function measure(){const h=document.querySelector('.mh').getBoundingClientRect().height;document.documentElement.style.setProperty('--hh',h+'px');return h}
 function goMonth(b,behavior){const h=measure();scrollTo({top:b.getBoundingClientRect().top+scrollY-h,behavior})}
 
-function setMonthTitle(y,m){const t=$('mt');if(!t)return;t.textContent=MN[m-1];t.className=isCurM(y,m)?'now':'';$('backy').textContent=y+543}
+function setMonthTitle(y,m){const t=$('mt');if(!t)return;t.innerHTML=`<span>${MN[m-1]}</span><small>${y+543}</small>`;t.className=isCurM(y,m)?'now':'';$('backy').textContent=y+543}
 
 let scr='year',yScroll=0,cur={y:cy(),m:now.getMonth()+1};
 const vt=fn=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(fn):(fn(),null);
 function openMonth(y,m,src){
  yScroll=scrollY;if(src)src.style.viewTransitionName='zoom';
- const t=vt(()=>{if(src)src.style.viewTransitionName='';scr='month';$('todayb').hidden=false;$('ys').hidden=true;$('ms').hidden=false;$('logo').hidden=true;$('back').hidden=false;
+ const t=vt(()=>{if(src)src.style.viewTransitionName='';scr='month';document.body.classList.remove('yrs');$('todayb').hidden=false;$('ys').hidden=true;$('ms').hidden=false;$('logo').hidden=true;$('back').hidden=false;
   document.documentElement.classList.add('snap');measure();const b=$(`mb${y}-${m}`);goMonth(b,'auto');requestAnimationFrame(()=>requestAnimationFrame(()=>{goMonth(b,'auto');setMonthTitle(y,m)}));setMonthTitle(y,m);b.querySelector('.mg').style.viewTransitionName='zoom';cur={y,m}});
  const clr=()=>{for(const e of document.querySelectorAll('.mg'))e.style.viewTransitionName=''};t&&t.finished?t.finished.finally(clr):clr()}
 function toYear(){
  let y=cur.y,m=cur.m;const vis=[...document.querySelectorAll('.mb')].find(s=>s.getBoundingClientRect().bottom>200);if(vis){y=+vis.dataset.y;m=+vis.dataset.m}
  const g=$(`mb${y}-${m}`).querySelector('.mg');g.style.viewTransitionName='zoom';
- document.documentElement.classList.remove('snap');const t=vt(()=>{g.style.viewTransitionName='';scr='year';$('todayb').hidden=true;$('ms').hidden=true;$('ys').hidden=false;$('back').hidden=true;$('logo').hidden=false;
+ document.documentElement.classList.remove('snap');const t=vt(()=>{g.style.viewTransitionName='';scr='year';document.body.classList.add('yrs');$('todayb').hidden=true;$('ms').hidden=true;$('ys').hidden=false;$('back').hidden=true;$('logo').hidden=false;
   const mm=$(`mm${y}-${m}`);mm.scrollIntoView({block:'center'});mm.style.viewTransitionName='zoom'});
  const clr=()=>{const mm=$(`mm${y}-${m}`);if(mm)mm.style.viewTransitionName=''};t&&t.finished?t.finished.finally(clr):clr()}
 
