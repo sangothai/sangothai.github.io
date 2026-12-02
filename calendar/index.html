@@ -134,9 +134,68 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,150px)}
 html:has(body.yrs),body.yrs{background:#f3f7f4}
 body.yrs #ys{background:linear-gradient(180deg,#d6eedf 0,#e8f4ec 120px,#f3f7f4 300px)}
 body.yrs .top{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* design switcher (preview) */
+.dsw{position:fixed;z-index:25;top:calc(env(safe-area-inset-top) + 14px);left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 6px 20px -8px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.dsw button{min-width:40px;height:40px;border-radius:999px;font-size:15px;font-weight:700;color:#5b6670}
+.dsw button[aria-pressed=true]{background:#00804a;color:#fff}
+body:not(.yrs) .dsw{display:none}
+.c.y6{}
+/* 1 iPhone pure */
+html:has(body.d1.yrs),body.d1.yrs{background:#fff}
+body.d1.yrs #ys{background:#fff}
+body.d1 .mm{border:0;background:transparent;border-radius:0;padding:0;overflow:visible}
+body.d1 .mm h5{background:none;color:#00994f;text-align:left;padding:0 0 6px 2px;font-size:16px}
+body.d1 .mm.cur{border:0}body.d1 .mm.cur h5{background:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+body.d1 .mm .g{padding:0}
+body.d1{--yel:#fff3b0}
+body.d1 .c.y0,body.d1 .mm .c.y0{box-shadow:none}
+body.d1 .lg .tb .y{box-shadow:none}
+/* 2 glass */
+html:has(body.d2.yrs),body.d2.yrs{background:#e9f5ee}
+body.d2.yrs #ys{background:radial-gradient(120% 60% at 10% 0%,#c6e9d4 0,rgba(198,233,212,0) 60%),radial-gradient(80% 40% at 100% 35%,#fff1bf 0,rgba(255,241,191,0) 60%),radial-gradient(90% 50% at 0% 90%,#d3ecf0 0,rgba(211,236,240,0) 60%),#eef7f1}
+body.d2 .mm{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);border-radius:20px;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 8px 24px -14px rgba(0,60,30,.35);padding:4px 0 8px}
+body.d2 .mm h5{background:none;color:#00994f;text-align:left;padding:4px 10px 2px;font-size:16px}
+body.d2 .mm.cur{border:2px solid #00994f}body.d2 .mm.cur h5{background:none}
+body.d2{--yel:rgba(255,232,120,.55)}
+body.d2 .c.y0,body.d2 .mm .c.y0{box-shadow:none;border-radius:999px 0 0 999px}
+body.d2 .c.y6{border-radius:0 999px 999px 0}
+body.d2 .lg .tb .y{box-shadow:none}
+body.d2 .lg .tb div{background:rgba(255,255,255,.6);border-color:#fff}
+body.d2 .lg .tb .y{background:rgba(255,232,120,.55)}
+/* 3 green header + white sheet */
+html:has(body.d3.yrs),body.d3.yrs{background:#00804a}
+body.d3.yrs #ys{background:#00804a}
+body.d3 .yr{padding-bottom:0}
+body.d3 .yr h1{color:#fff;margin-bottom:22px}body.d3 .yr h1 small{color:rgba(255,255,255,.8)}
+body.d3 .yr .warn{color:rgba(255,255,255,.85)}
+body.d3 .yg{background:#fff;border-radius:26px 26px 0 0;padding-top:18px}
+body.d3 .lg{margin:0;padding:18px 20px 30px;background:#fff;opacity:1}
+body.d3 .mm{border:0;border-radius:0;padding:0;overflow:visible}
+body.d3 .mm h5{background:none;color:#00994f;text-align:left;padding:0 0 6px 2px;font-size:16px}
+body.d3 .mm.cur{border:0}body.d3 .mm.cur h5{background:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+body.d3 .mm .g{padding:0}
+body.d3.yrs .dl{background:#fff}
+
+/* final: design 1 + header band */
+body.d1 #ys{padding-top:0}
+body.d1 .yg{padding:0 10px;column-gap:10px}
+body.d1 .yr h1{position:relative;overflow:hidden;color:#fff;margin:0 0 min(18px,2vh);padding:min(26px,2.6vh) 0;font-size:clamp(38px,6.2vh,56px);line-height:1.05;letter-spacing:1px;
+ background:linear-gradient(120deg,#006b3e,#00a35c,#8bc13f,#1f8f6a,#006b3e);background-size:300% 300%;animation:aurora 12s ease-in-out infinite alternate;isolation:isolate}
+body.d1 .yr:first-child h1{padding-top:calc(env(safe-area-inset-top) + 62px)}
+body.d1 .yr h1 small{color:rgba(255,255,255,.85);font-size:14px;margin-top:2px}
+body.d1 .warn{margin-top:0}
+body.d1.yrs .top{background:transparent}
+body.d1.yrs .dl{background:#fff}
+
+@keyframes aurora{0%{background-position:0% 40%}100%{background-position:100% 60%}}
+body.d1 .yr h1 .sw{position:absolute;z-index:-1;left:0;bottom:0;width:200%;height:38%;animation:drift 14s linear infinite;pointer-events:none}
+@keyframes drift{to{transform:translateX(-50%)}}
+body.d1 .yr h1 .yt{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity;animation:rise 1s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
-<body class="yrs">
+<body class="yrs d1">
 <div class="app">
   <div class="top"><div class="in">
     <span class="logo gl" id="logo"><img src="logo.png" alt="STEM" width="55" height="22"></span>
@@ -198,7 +257,7 @@ const isCurM=(y,m)=>y===cy()&&m===now.getMonth()+1;
 function cells(y,m,big){
  const f=first(y,m),n=dim(y,m),rows=Math.ceil((f+n)/7);let h='';
  for(let i=0;i<rows*7;i++){const d=i-f+1,yl=yrow(y,m,Math.floor(i/7));
-  const y0=yl&&i%7===0?' y0':'';
+  const y0=(yl&&i%7===0?' y0':'')+(yl&&i%7===6?' y6':'');
   if(d<1||d>n){h+=`<div class="c e${yl?' y':''}${y0}"></div>`;continue}
   const k=type(y,m,d),cl=`c${yl?' y':''}${y0}${k?' h':''}${isT(y,m,d)?' t':''}`;
   h+=big?`<div class="${cl}"><div class="n">${k?svg(k,y):''}<span>${d}</span></div>${k&&k!=='sun'?`<div class="pill p-${k}">${PILL[k]}</div>`:''}</div>`
@@ -215,8 +274,8 @@ function legend(y){
 function renderYears(){
  let h='';
  for(let y=YMIN();y<=YMAX();y++){
-  h+=`<section class="yr" id="yr${y}"><h1 class="${y===cy()?'now':''}">${y+543}<small>ค.ศ. ${y}</small></h1>${has(y)?'':'<div class="warn">ฝ่ายบุคคลยังไม่ได้ประกาศวันหยุดของปีนี้</div>'}<div class="yg">`;
-  for(let m=1;m<=12;m++)h+=`<button class="mm${isCurM(y,m)?' cur':''}" id="mm${y}-${m}" data-y="${y}" data-m="${m}" aria-label="${MN[m-1]} ${y+543}"><h5>${MN[m-1]}</h5><div class="g w">${WS.map(w=>`<span>${w}</span>`).join('')}</div><div class="g">${cells(y,m)}</div></button>`;
+  h+=`<section class="yr" id="yr${y}"><h1 class="${y===cy()?'now':''}"><svg class="sw" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 104 C100 58 200 58 300 78 S500 118 600 88 S700 48 800 104 L800 120 L0 120Z" fill="rgba(139,193,63,.55)"/><path d="M0 90 C120 36 240 46 400 66 S650 36 800 90" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="6"/></svg><span class="yt">${y}</span></h1>${has(y)?'':'<div class="warn">ฝ่ายบุคคลยังไม่ได้ประกาศวันหยุดของปีนี้</div>'}<div class="yg">`;
+  for(let m=1;m<=12;m++)h+=`<button class="mm${isCurM(y,m)?' cur':''}" id="mm${y}-${m}" data-y="${y}" data-m="${m}" aria-label="${MN[m-1]} ${y}"><h5>${MN[m-1]}</h5><div class="g w">${WS.map(w=>`<span>${w}</span>`).join('')}</div><div class="g">${cells(y,m)}</div></button>`;
   h+=`</div>${legend(y)}</section>`}
  $('ys').innerHTML=h}
 
@@ -234,7 +293,7 @@ addEventListener('scroll',()=>{if(tq)return;tq=requestAnimationFrame(()=>{tq=0;s
 function measure(){const h=document.querySelector('.mh').getBoundingClientRect().height;document.documentElement.style.setProperty('--hh',h+'px');return h}
 function goMonth(b,behavior){const h=measure();scrollTo({top:b.getBoundingClientRect().top+scrollY-h,behavior})}
 
-function setMonthTitle(y,m){const t=$('mt');if(!t)return;t.innerHTML=`<span>${MN[m-1]}</span><small>${y+543}</small>`;t.className=isCurM(y,m)?'now':'';$('backy').textContent=y+543}
+function setMonthTitle(y,m){const t=$('mt');if(!t)return;t.innerHTML=`<span>${MN[m-1]}</span><small>${y}</small>`;t.className=isCurM(y,m)?'now':'';$('backy').textContent=y}
 
 let scr='year',yScroll=0,cur={y:cy(),m:now.getMonth()+1};
 const vt=fn=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(fn):(fn(),null);
@@ -261,13 +320,22 @@ function closeAS(){$('as').classList.remove('on');$('as').setAttribute('aria-hid
 $('as').addEventListener('click',e=>{if(e.target===$('as'))closeAS()});
 $('dlb').onclick=()=>{
  const ys=YEARS.filter(y=>DATA[y].img);
- $('asb').innerHTML=`<div class="gp"><p>ดาวน์โหลดไฟล์ปฏิทินต้นฉบับ</p>${ys.map(y=>`<button data-y="${y}">ปฏิทินปี ${y+543} (${y})</button>`).join('')}</div><div class="gp"><button class="cx">ยกเลิก</button></div>`;
+ $('asb').innerHTML=`<div class="gp"><p>ดาวน์โหลดไฟล์ปฏิทินต้นฉบับ</p>${ys.map(y=>`<button data-y="${y}">ปฏิทินปี ${y}</button>`).join('')}</div><div class="gp"><button class="cx">ยกเลิก</button></div>`;
  $('asb').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeAS();const y=+b.dataset.y;if(y)setTimeout(()=>viewer(y),220)});
  $('as').classList.add('on');$('as').setAttribute('aria-hidden','false')};
-function viewer(y){const src=DATA[y].img;$('vwi').src=src;$('vwa').href=src;$('vwa').download=`STEM-Calendar-${y+543}.jpg`;$('vw').classList.add('on')}
+function viewer(y){const src=DATA[y].img;$('vwi').src=src;$('vwa').href=src;$('vwa').download=`STEM-Calendar-${y}.jpg`;$('vw').classList.add('on')}
 $('vwc').onclick=()=>$('vw').classList.remove('on');
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeAS();$('vw').classList.remove('on')}});
 
+
+for(const b of document.querySelectorAll('.dsw button'))b.onclick=()=>{for(const x of document.querySelectorAll('.dsw button'))x.setAttribute('aria-pressed',x===b);
+ document.body.classList.remove('d1','d2','d3');document.body.classList.add('d'+b.dataset.d);fitYears()};
+
+// หัวปีหดตอนเลื่อน (transform/opacity เท่านั้น ไม่กระตุก)
+let hq=0;function shrink(){hq=0;if(scr!=='year')return;for(const h of document.querySelectorAll('.yr h1')){const r=h.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight)continue;
+ const p=Math.min(Math.max(-r.top/(r.height*0.8),0),1),t=h.querySelector('.yt');if(!t)continue;
+ if(t.getAnimations&&t.getAnimations().length&&p===0)continue;t.style.animation='none';t.style.transform=`translateY(${(p*22).toFixed(1)}px) scale(${(1-p*0.32).toFixed(3)})`;t.style.opacity=(1-p*0.75).toFixed(2)}}
+addEventListener('scroll',()=>{if(!hq)hq=requestAnimationFrame(shrink)},{passive:true});
 // เปิดมาที่ปีปัจจุบัน และเปลี่ยนวัน/ปีตามวันที่จริงของเครื่อง
 
 // ปรับขนาดหน้าทั้งปีให้พอดีจอของมือถือแต่ละเครื่องอัตโนมัติ
@@ -277,11 +345,11 @@ function fitYears(){
   const y=+sec.id.slice(2),yg=sec.querySelector('.yg'),h1=sec.querySelector('h1');
   let rows=0;for(let g=0;g<4;g++){let mx=0;for(let k=1;k<=3;k++){const m=g*3+k;mx=Math.max(mx,Math.ceil((first(y,m)+dim(y,m))/7))}rows+=mx}
   sec.style.setProperty('--ch','18px');sec.style.setProperty('--gap','22px');
-  const top=parseFloat(getComputedStyle(document.querySelector('#ys')).paddingTop)||70;
+  const pt=parseFloat(getComputedStyle(document.querySelector('#ys')).paddingTop),top=isNaN(pt)?70:pt;
   const room=VH-top-h1.offsetHeight-18-24-(sec.querySelector('.warn')?.offsetHeight||0);
   const used=yg.offsetHeight,fixed=used-rows*18;
   const colw=yg.querySelector('.mm').offsetWidth/7;
-  let ch=(room-fixed)/rows;ch=Math.max(13,Math.min(ch,colw*1.25,30));
+  let ch=(room-fixed)/rows;ch=Math.max(12.5,Math.min(ch,colw*1.25,30));
   sec.style.setProperty('--ch',ch.toFixed(2)+'px');sec.style.setProperty('--cf',Math.min(ch*.58,colw*.56).toFixed(2)+'px');sec.style.setProperty('--cs',Math.min(ch*.95,colw*1.02).toFixed(2)+'px');
   const gap=Math.max(10,Math.min(34,22+(room-yg.offsetHeight)/3));sec.style.setProperty('--gap',gap.toFixed(1)+'px')}
 }
